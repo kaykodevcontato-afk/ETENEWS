@@ -496,3 +496,51 @@ button:focus-visible,a:focus-visible,input:focus-visible {
     font-weight:700;
     margin-bottom:7px
 }
+
+
+/* BOTÃO DE DEMONSTRAÇÃO — alterna para a estrutura HTML sem estilos CSS. */
+.demo-controls {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0 auto 8px;
+  width: min(1170px, calc(100% - 36px));
+}
+
+.html-mode-toggle {
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 6px 10px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font: 11px Arial, sans-serif;
+  transition: background .2s ease, color .2s ease;
+}
+
+.html-mode-toggle:hover,
+.html-mode-toggle:focus-visible {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+@media (max-width: 510px) {
+  .demo-controls {
+    width: min(100% - 24px, 1170px);
+  }
+}
+
+
+/* A letra T do logotipo é o acionador discreto do modo HTML. */
+.html-mode-trigger {
+    all: unset;
+    display: inline;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    cursor: pointer;
+}
+
+.html-mode-trigger:focus-visible {
+    outline: 2px dotted currentColor;
+    outline-offset: 3px;
+}

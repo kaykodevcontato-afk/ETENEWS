@@ -113,3 +113,15 @@ Os links agora abrem na mesma aba, facilitando a navegação durante a demonstra
 - **JavaScript:** filtros, pesquisa, montagem dos cartões e carregamento das matérias.
 
 Este projeto é um site estático de demonstração. Não utiliza banco de dados nem backend: as notícias são cadastradas diretamente em `js/noticias.js`.
+
+
+
+
+## Modo de demonstração: HTML sem CSS
+
+A letra **T** do logotipo **ETE NEWS** é o acionador discreto do modo de demonstração.
+
+- Clique na letra **T** para desativar temporariamente `css/style.css` e visualizar a estrutura HTML com a aparência padrão do navegador.
+- Clique novamente na mesma letra **T** para reativar o CSS.
+- O JavaScript do jornal continua funcionando nos dois modos.
+- Ao atualizar a página, o visual completo volta.
