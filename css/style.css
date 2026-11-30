@@ -126,20 +126,33 @@ nav {
     flex-wrap:wrap
 }
 
-.navlinks a {
-    display:inline-block;
-    background:none;
-    border:0;
-    padding:9px 12px;
-    cursor:pointer;
-    font:bold 12px Arial,sans-serif;
-    text-transform:uppercase;
-    letter-spacing:.06em
+
+/* MENU DE CATEGORIAS — BOTÕES HTML */
+.navlinks button {
+    display: inline-block;
+    background: none;
+    border: 0;
+    padding: 9px 12px;
+    cursor: pointer;
+    color: var(--ink);
+    font: bold 12px Arial, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    transition: background .2s ease, color .2s ease;
 }
 
-.navlinks a:hover,.navlinks a.active {
-    background:var(--ink);
-    color:var(--paper)
+/* Destaque ao passar o mouse ou selecionar categoria */
+.navlinks button:hover,
+.navlinks button.active {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+/* Acessibilidade pelo teclado */
+
+button:focus-visible,a:focus-visible,input:focus-visible {
+    outline:3px solid var(--red);
+    outline-offset:3px
 }
 
 .search {
@@ -425,9 +438,9 @@ button:focus-visible,a:focus-visible,input:focus-visible {
         align-items:stretch
     }
 
-    .navlinks a {
-        padding:8px
-    }
+    .navlinks button {
+    padding: 8px;
+}
 
     .navlinks {
         justify-content:center;
