@@ -40,37 +40,47 @@
    <div class="wrap double">
    </div>
    <!-- Os menus abrem em novas abas. Para adicionar um menu, inclua também em js/app.js. -->
-   <nav aria-label="Categorias das not&iacute;cias">
+   <nav aria-label="Categorias das notícias">
     <div class="wrap navinner">
-     <div class="navlinks" id="categorias">
-      <a data-cat="Todas" href="index.html?categoria=Todas">
-       Todas
-      </a>
-      <a data-cat="Escola" href="index.html?categoria=Escola">
-       Escola
-      </a>
-      <a data-cat="Tecnologia" href="index.html?categoria=Tecnologia">
-       Tecnologia
-      </a>
-      <a data-cat="Projetos" href="index.html?categoria=Projetos">
-       Projetos
-      </a>
-      <a data-cat="Eventos" href="index.html?categoria=Eventos">
-       Eventos
-      </a>
-      <a data-cat="Games" href="index.html?categoria=Games">
-       Games
-      </a>
-     </div>
-     <form class="search" id="busca" role="search">
-      <input aria-label="Buscar not&iacute;cias" autocomplete="off" id="termo" placeholder="Buscar not&iacute;cia..."/>
-      <button aria-label="Pesquisar" type="submit">
-       &telrec;
-      </button>
-     </form>
+
+        <div class="navlinks" id="categorias">
+
+            <!--
+            MENU ORIGINAL COM LINKS HTML — DESATIVADO
+
+            <a data-cat="Todas" href="index.html?categoria=Todas">Todas</a>
+            <a data-cat="Escola" href="index.html?categoria=Escola">Escola</a>
+            <a data-cat="Tecnologia" href="index.html?categoria=Tecnologia">Tecnologia</a>
+            <a data-cat="Projetos" href="index.html?categoria=Projetos">Projetos</a>
+            <a data-cat="Eventos" href="index.html?categoria=Eventos">Eventos</a>
+            <a data-cat="Games" href="index.html?categoria=Games">Games</a>
+            -->
+
+            <!-- MENU ATIVO COM BOTÕES -->
+            <button type="button" data-cat="Todas">Todas</button>
+            <button type="button" data-cat="Escola">Escola</button>
+            <button type="button" data-cat="Tecnologia">Tecnologia</button>
+            <button type="button" data-cat="Projetos">Projetos</button>
+            <button type="button" data-cat="Eventos">Eventos</button>
+            <button type="button" data-cat="Games">Games</button>
+
+        </div>
+
+        <form class="search" id="busca" role="search">
+            <input aria-label="Buscar notícias"
+                   autocomplete="off"
+                   id="termo"
+                   placeholder="Buscar notícia..."/>
+
+            <button aria-label="Pesquisar" type="submit">
+                &#8981;
+            </button>
+        </form>
+
     </div>
-   </nav>
+</nav>
   </header>
+  
   <!-- CONTEÚDO: destaque, notícias e identificação do trabalho -->
   <!-- CONTEÚDO PRINCIPAL: destaque, lista de notícias e apresentação do projeto. -->
 <main class="wrap" id="conteudo">
