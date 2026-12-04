@@ -638,3 +638,18 @@ button:focus-visible,a:focus-visible,input:focus-visible {
         max-height: 340px;
     }
 }
+
+
+/* Link discreto na letra S: mantém a aparência original do logotipo. */
+.mast h1 .lab-secret-link {
+    color: inherit;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.mast h1 .lab-secret-link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+    border-radius: 2px;
+}
