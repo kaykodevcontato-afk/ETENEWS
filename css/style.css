@@ -545,3 +545,76 @@ button:focus-visible,a:focus-visible,input:focus-visible {
     outline: 2px dotted currentColor;
     outline-offset: 3px;
 }
+
+
+/* =========================================================
+   ÁREA 08 — CONTEÚDO CADASTRADO DIRETAMENTE NO HTML
+   As imagens e os textos agora ficam no index.html.
+========================================================= */
+
+.lead-image {
+    display: block;
+    width: 100%;
+    min-height: 270px;
+    max-height: 430px;
+    object-fit: cover;
+    border: 1px solid var(--line);
+    background: #e4dfd3;
+}
+
+.thumb-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    background: #e4dfd3;
+    margin-bottom: 15px;
+}
+
+.story-content {
+    padding-bottom: 4px;
+}
+
+.story-details {
+    margin-top: 14px;
+    border-top: 1px solid var(--line);
+    padding-top: 10px;
+}
+
+.story-details summary {
+    color: var(--red);
+    cursor: pointer;
+    font: bold 13px Arial, sans-serif;
+    list-style-position: inside;
+}
+
+.story-details summary:hover {
+    text-decoration: underline;
+}
+
+.article-body {
+    padding-top: 10px;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.article-body p {
+    margin: 0 0 14px;
+}
+
+.story[hidden],
+.lead[hidden],
+.empty[hidden] {
+    display: none !important;
+}
+
+.search button {
+    min-height: 36px;
+}
+
+@media (max-width: 760px) {
+    .lead-image {
+        min-height: 220px;
+        max-height: 340px;
+    }
+}

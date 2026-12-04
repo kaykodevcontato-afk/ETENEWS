@@ -1,12 +1,17 @@
 /* ==========================================================================
-   ETE NEWS — PÁGINA INICIAL (js/app.js)
-   Responsabilidade: ler a categoria da URL, pesquisar e exibir notícias.
-   Para cadastrar/editar matérias, use somente o arquivo js/noticias.js.
-   ========================================================================== */
+   ETE NEWS — INTERAÇÕES (js/app.js)
 
-// 1. CATEGORIAS DISPONÍVEIS
-// Os nomes precisam corresponder aos valores usados no menu e em noticias.js.
-const categorias = [
+   RESPONSABILIDADE DESTE ARQUIVO:
+   - Filtrar notícias por categoria.
+   - Pesquisar notícias pelo texto.
+   - Atualizar o contador e a mensagem de resultados.
+
+   O CONTEÚDO fica no index.html.
+   A APARÊNCIA fica em css/style.css.
+   Não cadastre títulos, textos ou imagens neste arquivo.
+========================================================================== */
+
+const categoriasDisponiveis = [
     'Todas',
     'Escola',
     'Tecnologia',
@@ -15,126 +20,90 @@ const categorias = [
     'Games'
 ];
 
-// 2. LEITURA DO MENU PELA URL
-// Exemplo: index.html?categoria=Escola
-const parametros = new URLSearchParams(window.location.search);
-const categoriaDaUrl = parametros.get('categoria');
-const categoriaAtual = categorias.includes(categoriaDaUrl)
-    ? categoriaDaUrl
-    : 'Todas';
-
-// 3. CONEXÃO COM OS ELEMENTOS HTML
-// O JavaScript localiza os campos e as áreas que serão atualizadas na tela.
 const campoBusca = document.getElementById('termo');
 const formularioBusca = document.getElementById('busca');
-const areaNoticias = document.getElementById('noticias');
-const areaDestaque = document.getElementById('destaque');
+const listaNoticias = document.querySelectorAll('[data-noticia]');
+const noticiaDestaque = document.querySelector('[data-destaque]');
 const contador = document.getElementById('contador');
+const tituloNoticias = document.getElementById('titulo-noticias');
+const mensagemVazia = document.getElementById('mensagem-vazia');
 
-// 4. CRIAÇÃO DE UM CARTÃO DE NOTÍCIA
-// Recebe um objeto de notícia e devolve o HTML do cartão.
-function criarCartao(noticia) {
-    return `
-        <article class="story">
-            <a href="${linkNoticia(noticia)}" target="_blank" rel="noopener noreferrer">
-                ${montarImagem(noticia, 'thumb')}
-                <span class="kicker">${escaparHTML(noticia.categoria)}</span>
-                <h3>${escaparHTML(noticia.titulo)}</h3>
-            </a>
-            <p>${escaparHTML(noticia.resumo)}</p>
-            <span class="meta">
-                ${formatarData(noticia.data)} · ${escaparHTML(noticia.autor)}
-            </span>
-        </article>
-    `;
-}
+/* 1. LÊ A CATEGORIA ESCOLHIDA NO ENDEREÇO DA PÁGINA. */
+const parametros = new URLSearchParams(window.location.search);
+const categoriaSolicitada = parametros.get('categoria');
 
-// 5. EXIBIÇÃO DA NOTÍCIA EM DESTAQUE
-// Mostra a primeira notícia marcada como destaque ou a primeira da categoria.
-function mostrarDestaque(noticia) {
-    if (!noticia) {
-        areaDestaque.innerHTML = '';
-        return;
-    }
+const categoriaAtual = categoriasDisponiveis.includes(categoriaSolicitada)
+    ? categoriaSolicitada
+    : 'Todas';
 
-    areaDestaque.innerHTML = `
-        <div>
-            <div class="kicker">
-                DESTAQUE · ${escaparHTML(noticia.categoria)}
-            </div>
-            <a href="${linkNoticia(noticia)}" target="_blank" rel="noopener noreferrer">
-                <h2>${escaparHTML(noticia.titulo)}</h2>
-            </a>
-            <p>${escaparHTML(noticia.resumo)}</p>
-            <span class="meta">
-                Por ${escaparHTML(noticia.autor)} · ${formatarData(noticia.data)}
-            </span>
-        </div>
-        <a href="${linkNoticia(noticia)}" target="_blank" rel="noopener noreferrer"
-           aria-label="Ler ${escaparHTML(noticia.titulo)}">
-            ${montarImagem(noticia, 'lead-art')}
-        </a>
-    `;
-}
+/* 2. MARCA A CATEGORIA ATIVA NO MENU. */
+document.querySelectorAll('[data-cat]').forEach((link) => {
+    const estaAtivo = link.dataset.cat === categoriaAtual;
 
-// 6. FILTRO E ATUALIZAÇÃO DA LISTA
-// Combina a categoria escolhida com o texto digitado no campo de busca.
-function atualizarNoticias() {
-    const termo = campoBusca.value.trim().toLocaleLowerCase('pt-BR');
+    link.classList.toggle('active', estaAtivo);
+    link.setAttribute('aria-current', estaAtivo ? 'page' : 'false');
+});
 
-    // Copia e ordena as notícias da mais recente para a mais antiga.
-    const noticiasOrdenadas = [...NOTICIAS].sort((a, b) =>
-        b.data.localeCompare(a.data)
-    );
+/* 3. ATUALIZA OS ELEMENTOS QUE JÁ EXISTEM NO HTML. */
+function filtrarNoticias() {
+    const termo = campoBusca.value
+        .trim()
+        .toLocaleLowerCase('pt-BR');
 
-    // Primeiro aplica o filtro da categoria.
-    const noticiasDaCategoria = noticiasOrdenadas.filter(noticia =>
-        categoriaAtual === 'Todas' || noticia.categoria === categoriaAtual
-    );
+    let quantidadeEncontrada = 0;
 
-    // Depois procura o termo no título, resumo ou categoria.
-    const noticiasEncontradas = noticiasDaCategoria.filter(noticia => {
-        const texto = `${noticia.titulo} ${noticia.resumo} ${noticia.categoria}`;
-        return texto.toLocaleLowerCase('pt-BR').includes(termo);
+    /* Filtra os cartões sem criar ou substituir o conteúdo HTML. */
+    listaNoticias.forEach((noticia) => {
+        const categoria = noticia.dataset.categoria;
+        const texto = noticia.textContent
+            .toLocaleLowerCase('pt-BR');
+
+        const correspondeCategoria =
+            categoriaAtual === 'Todas' || categoria === categoriaAtual;
+
+        const correspondeBusca = texto.includes(termo);
+        const deveMostrar = correspondeCategoria && correspondeBusca;
+
+        noticia.hidden = !deveMostrar;
+
+        if (deveMostrar) {
+            quantidadeEncontrada += 1;
+        }
     });
 
-    // Atualiza o destaque, o título da seção e o contador de resultados.
-    const destaque = noticiasDaCategoria.find(noticia => noticia.destaque)
-        || noticiasDaCategoria[0];
+    /* O destaque também é filtrado, mas seu conteúdo não é recriado. */
+    if (noticiaDestaque) {
+        const categoriaDestaque = noticiaDestaque.dataset.categoria;
+        const textoDestaque = noticiaDestaque.textContent
+            .toLocaleLowerCase('pt-BR');
 
-    mostrarDestaque(destaque);
+        const destaqueNaCategoria =
+            categoriaAtual === 'Todas'
+            || categoriaDestaque === categoriaAtual;
 
-    document.getElementById('titulo-noticias').textContent =
-        categoriaAtual === 'Todas'
-            ? 'Últimas notícias'
-            : 'Notícias de ' + categoriaAtual;
+        const destaqueNaBusca = textoDestaque.includes(termo);
 
-    contador.textContent = noticiasEncontradas.length + ' matéria(s)';
+        noticiaDestaque.hidden =
+            !(destaqueNaCategoria && destaqueNaBusca);
+    }
 
-    // Exibe os cartões ou uma mensagem quando nada corresponde à pesquisa.
-    areaNoticias.innerHTML = noticiasEncontradas.length > 0
-        ? noticiasEncontradas.map(criarCartao).join('')
-        : '<div class="empty">Nenhuma notícia encontrada. Experimente outro termo.</div>';
+    /* Atualiza título, contador e aviso de lista vazia. */
+    tituloNoticias.textContent = categoriaAtual === 'Todas'
+        ? 'Últimas notícias'
+        : `Notícias de ${categoriaAtual}`;
+
+    contador.textContent = `${quantidadeEncontrada} matéria(s)`;
+    mensagemVazia.hidden = quantidadeEncontrada > 0;
 }
 
-// 7. INDICAÇÃO VISUAL DO MENU ATIVO
-// Destaca a categoria correspondente à página que está aberta.
-document.querySelectorAll('[data-cat]').forEach(link => {
-    link.classList.toggle('active', link.dataset.cat === categoriaAtual);
-});
+/* 4. PESQUISA ENQUANTO O VISITANTE DIGITA. */
+campoBusca.addEventListener('input', filtrarNoticias);
 
-// 8. EVENTOS DA BUSCA
-// A lista é atualizada enquanto o visitante digita.
-campoBusca.addEventListener('input', atualizarNoticias);
-
-// Evita que o formulário recarregue a página ao pressionar Enter.
-formularioBusca.addEventListener('submit', evento => {
+/* 5. PERMITE PESQUISAR TAMBÉM AO PRESSIONAR ENTER. */
+formularioBusca.addEventListener('submit', (evento) => {
     evento.preventDefault();
-    atualizarNoticias();
-    areaNoticias.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    filtrarNoticias();
 });
 
-// 9. INICIALIZAÇÃO
-// Mostra a data atual e carrega as notícias assim que o script é executado.
-mostrarDataAtual();
-atualizarNoticias();
+/* 6. APLICA A CATEGORIA INFORMADA NA URL AO ABRIR A PÁGINA. */
+filtrarNoticias();

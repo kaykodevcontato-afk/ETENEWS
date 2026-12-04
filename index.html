@@ -1,190 +1,461 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
- <head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width, initial-scale=1" name="viewport"/>
-  <meta content="#f5f1e8" name="theme-color"/>
-  <meta name="description" content="ETE NEWS — jornal estudantil independente da ETE Arcoverde, PE."/>
-  <title>
-   ETE NEWS | Jornal Estudantil de Arcoverde
-  </title>
-  <link href="css/style.css" rel="stylesheet"/>
- </head>
- <body>
-  <a class="skip" href="#conteudo">
-   Pular para o conte&uacute;do
-  </a>
-  <!-- CABEÇALHO: nome do jornal, data e menu -->
-  <!-- CABEÇALHO: identidade do jornal, data e navegação por categorias. -->
-<header>
-   <div class="top">
-    <div class="wrap">
-     <span>
-      JORNAL ESTUDANTIL &bull; ARCOVERDE, PERNAMBUCO
-     </span>
-     <span id="data-hoje">
-     </span>
-    </div>
-   </div>
-   <div class="mast wrap">
-    <small>
-     INFORMA&Ccedil;&Atilde;O &bull; EDUCA&Ccedil;&Atilde;O &bull; COMUNIDADE
-    </small>
-    <h1>
-     E<button class="html-mode-trigger" id="alternar-html" type="button" aria-pressed="false" aria-label="Ativar visualização somente em HTML" title="Alternar visualização HTML">T</button>E NEWS
-    </h1>
-    <p>
-     VOZES, HIST&Oacute;RIAS E IDEIAS DA ETE ARCOVERDE
-    </p>
-   </div>
-   <div class="wrap double">
-   </div>
-   <!-- Os menus abrem em novas abas. Para adicionar um menu, inclua também em js/app.js. -->
-   <nav aria-label="Categorias das not&iacute;cias">
-    <div class="wrap navinner">
-     <div class="navlinks" id="categorias">
-      <a data-cat="Todas" href="index.html?categoria=Todas" target="_blank" rel="noopener noreferrer">
-       Todas
-      </a>
-      <a data-cat="Escola" href="index.html?categoria=Escola" target="_blank" rel="noopener noreferrer">
-       Escola
-      </a>
-      <a data-cat="Tecnologia" href="index.html?categoria=Tecnologia" target="_blank" rel="noopener noreferrer">
-       Tecnologia
-      </a>
-      <a data-cat="Projetos" href="index.html?categoria=Projetos" target="_blank" rel="noopener noreferrer">
-       Projetos
-      </a>
-      <a data-cat="Eventos" href="index.html?categoria=Eventos" target="_blank" rel="noopener noreferrer">
-       Eventos
-      </a>
-      <a data-cat="Games" href="index.html?categoria=Games" target="_blank" rel="noopener noreferrer">
-       Games
-      </a>
-     </div>
-     <form class="search" id="busca" role="search">
-      <input aria-label="Buscar not&iacute;cias" autocomplete="off" id="termo" placeholder="Buscar not&iacute;cia..."/>
-      <button aria-label="Pesquisar" type="submit">
-       &telrec;
-      </button>
-     </form>
-    </div>
-   </nav>
-  </header>
-  <!--
-  GUIA RÁPIDO DE EDIÇÃO:
-  - FOTOS das notícias: abra js/noticias.js e altere o campo imagem: 'URL-DA-FOTO'.
-  - TEXTOS/títulos/datas/autores: também em js/noticias.js.
-  - CORES, fontes e tamanhos: css/style.css (procure a seção desejada).
-  - FUNCIONAMENTO dos filtros e da busca: js/app.js.
-  As fotos são inseridas automaticamente pelo JavaScript nas áreas marcadas abaixo.
--->
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f1e8">
+    <meta
+      name="description"
+      content="ETE NEWS — jornal estudantil da ETE Arcoverde, Pernambuco."
+    >
+    <title>ETE NEWS | Jornal Estudantil de Arcoverde</title>
 
-<!-- [ÁREA 04] CONTEÚDO: destaque, notícias e identificação do trabalho -->
-  <!-- CONTEÚDO PRINCIPAL: destaque, lista de notícias e apresentação do projeto. -->
-<main class="wrap" id="conteudo">
-   <div class="edition">
-    <span>
-     EDI&Ccedil;&Atilde;O DIGITAL &bull; CONTE&Uacute;DO DE DEMONSTRA&Ccedil;&Atilde;O
-    </span>
-    <span>
-     ETE &mdash; ESCOLA T&Eacute;CNICA ESTADUAL &bull; ARCOVERDE / PE
-    </span>
-   </div>
-   <!-- [ÁREA 04A] FOTO E TEXTO DO DESTAQUE:
-        altere a notícia/campo imagem em js/noticias.js; não edite esta área manualmente. -->
-   <section aria-label="Not&iacute;cia em destaque" class="lead" id="destaque">
-   </section>
-   <div class="sectionhead">
-    <h2 id="titulo-noticias">
-     &Uacute;ltimas not&iacute;cias
-    </h2>
-    <span id="contador">
-    </span>
-   </div>
-   <!-- [ÁREA 04B] CARTÕES E FOTOS DAS NOTÍCIAS:
-        os cartões são gerados por js/app.js usando os dados de js/noticias.js. -->
-   <section aria-live="polite" class="newsgrid" id="noticias">
-   </section>
-   <section class="about" id="sobre">
-    <div>
-     <h2>
-      Sobre o ETE NEWS
-     </h2>
-     <p>
-      O ETE NEWS &eacute; um trabalho escolar desenvolvido por Ang&eacute;lica, Gabriele e Kayko, apresentado como projeto
-          demonstrativo de jornal digital estudantil dedicado &agrave; divulga&ccedil;&atilde;o de not&iacute;cias, talentos e iniciativas da
-          comunidade escolar em Arcoverde, Pernambuco. O portal pode ser atualizado pelos respons&aacute;veis diretamente no
-          c&oacute;digo.
-     </p>
-     <div aria-label="Identifica&ccedil;&atilde;o do trabalho escolar" class="school-info">
-      <p class="school-title">
-       ETE &mdash; Escola T&eacute;cnica Estadual &bull; Arcoverde - PE
-      </p>
-      <p>
-       <strong>
-        Professor:
-       </strong>
-       Wellygton Carvalho
-      </p>
-      <p>
-       <strong>
-        Curso:
-       </strong>
-       Desenvolvimento de Sistemas
-      </p>
-      <p>
-       <strong>
-        M&oacute;dulo:
-       </strong>
-       2
-      </p>
-      <p>
-       <strong>
-        Desenvolvido por:
-       </strong>
-       Ang&eacute;lica, Gabriele e Kayko
-      </p>
-     </div>
-    </div>
-    <aside>
-     <strong>
-      Nota editorial
-     </strong>
-     <div>
-      Site de demonstra&ccedil;&atilde;o. As mat&eacute;rias exibidas s&atilde;o exemplos fict&iacute;cios e n&atilde;o representam comunicados oficiais da
-          escola. Trabalho escolar demonstrativo, sem v&iacute;nculo institucional oficial declarado.
-     </div>
-    </aside>
-   </section>
-  </main>
-  <!-- [ÁREA 06] RODAPÉ: dados do trabalho escolar -->
-  <footer class="wrap">
-   <div>
-    <strong>
-     ETE NEWS
-    </strong>
-    <div>
-     Jornal estudantil &bull; Arcoverde, PE
-    </div>
-   </div>
-   <div>
-    Professor: Wellygton Carvalho &bull; Desenvolvimento de Sistemas &bull; M&oacute;dulo 2
-    <br/>
-    Desenvolvido por: Ang&eacute;lica &bull; Gabriele &bull; Kayko
-   </div>
-  </footer>
-  <!-- [ÁREA 07] ARQUIVOS JAVASCRIPT — mantenha esta ordem:
-       1) noticias.js = cadastro de textos e fotos
-       2) utilidades.js = funções compartilhadas
-       3) app.js = filtros, busca e cartões
-       4) modo-html.js = botão de demonstração HTML -->
-  <script defer="" src="js/noticias.js">
-  </script>
-  <script defer="" src="js/utilidades.js">
-  </script>
-  <script defer="" src="js/app.js">
-  </script>
-   <script defer src="js/modo-html.js"></script>
-</body>
+    <!-- CSS: todas as cores, fontes, tamanhos e layouts são definidos aqui. -->
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+
+  <body>
+    <!-- =========================================================
+         ÁREA 01 — CABEÇALHO E IDENTIDADE DO JORNAL
+         Edite o nome, subtítulo e identificação diretamente aqui.
+    ========================================================== -->
+    <header>
+      <div class="top">
+        <div class="wrap">
+          <span>JORNAL ESTUDANTIL · ARCOVERDE, PERNAMBUCO</span>
+          <span>EDIÇÃO DIGITAL</span>
+        </div>
+      </div>
+
+      <div class="mast wrap">
+        <small>INFORMAÇÃO · EDUCAÇÃO · COMUNIDADE</small>
+
+        <h1>
+          ETE NEWS
+        </h1>
+
+        <p>VOZES, HISTÓRIAS E IDEIAS DA ETE ARCOVERDE</p>
+      </div>
+
+      <div class="wrap double"></div>
+
+      <!-- =======================================================
+           ÁREA 02 — MENU E BUSCA
+           Os links abrem em nova aba. O JavaScript apenas filtra.
+      ======================================================== -->
+      <nav aria-label="Categorias das notícias">
+        <div class="wrap navinner">
+          <div class="navlinks" id="categorias">
+          <a
+            data-cat="Todas"
+            href="index.html?categoria=Todas"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Todas
+          </a>
+          <a
+            data-cat="Escola"
+            href="index.html?categoria=Escola"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Escola
+          </a>
+          <a
+            data-cat="Tecnologia"
+            href="index.html?categoria=Tecnologia"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Tecnologia
+          </a>
+          <a
+            data-cat="Projetos"
+            href="index.html?categoria=Projetos"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Projetos
+          </a>
+          <a
+            data-cat="Eventos"
+            href="index.html?categoria=Eventos"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Eventos
+          </a>
+          <a
+            data-cat="Games"
+            href="index.html?categoria=Games"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Games
+          </a>
+          </div>
+
+          <form class="search" id="busca" role="search">
+            <input
+              type="search"
+              id="termo"
+              placeholder="Buscar notícia..."
+              aria-label="Buscar notícias"
+              autocomplete="off"
+            >
+
+            <button type="submit" aria-label="Pesquisar">
+              Buscar
+            </button>
+          </form>
+        </div>
+      </nav>
+    </header>
+
+    <!-- =========================================================
+         ÁREA 03 — CONTEÚDO PRINCIPAL
+         As notícias, textos e fotos são editados neste próprio HTML.
+    ========================================================== -->
+    <main class="wrap" id="conteudo">
+      <div class="edition">
+        <span>EDIÇÃO DIGITAL · JORNAL ESTUDANTIL</span>
+        <span>ETE — ESCOLA TÉCNICA ESTADUAL · ARCOVERDE / PE</span>
+      </div>
+
+      <!-- ÁREA 03A — NOTÍCIA EM DESTAQUE -->
+      <!-- DESTAQUE PRINCIPAL: altere a foto e os textos diretamente neste bloco HTML. -->
+      <section
+        class="lead"
+        id="destaque"
+        data-destaque
+        data-categoria="Tecnologia"
+      >
+        <div class="lead-copy">
+          <span class="kicker">DESTAQUE · Tecnologia</span>
+          <h2>Maiores ataques hackers de 2026: 11 invasões e vazamentos até setembro</h2>
+          <p>
+            Chatbot da Meta entregou contas do Instagram, o Canvas parou em semana de
+            provas e uma checadora de documentos perdeu 153 milhões de carteiras. Em
+            quatro casos, bastou uma credencial válida.
+          </p>
+          <p class="meta">
+            Por Redação ETE NEWS · 13/11/2026
+          </p>
+          <details class="story-details">
+            <summary>Leia a matéria completa</summary>
+            <div class="article-body">
+            <p>
+              A tecnologia oferece novas formas de investigar desafios do cotidiano e propor
+              soluções para a comunidade. Este texto é um exemplo de como apresentar
+              projetos desenvolvidos por estudantes.
+            </p>
+            <p>
+              Na versão definitiva do jornal, esta matéria poderá trazer entrevistas com
+              equipes, fotografias de atividades e informações sobre os resultados
+              alcançados.
+            </p>
+            <p>
+              Substitua estes parágrafos por informações conferidas com as fontes e
+              autorizadas para publicação.
+            </p>
+            </div>
+          </details>
+        </div>
+
+        <img
+          class="lead-image"
+          src="https://images.antihype.com.br/posts/220b3d/maiores-ataques-hackers-2026-vazamentos-93b5d5.webp?w=1600"
+          alt="Maiores ataques hackers de 2026: 11 invasões e vazamentos até setembro"
+          loading="eager"
+        >
+      </section>
+
+      <!-- ÁREA 03B — LISTA DE NOTÍCIAS -->
+      <div class="sectionhead">
+        <h2 id="titulo-noticias">Últimas notícias</h2>
+        <span id="contador">5 matéria(s)</span>
+      </div>
+
+      <section
+        class="newsgrid"
+        id="noticias"
+        aria-live="polite"
+        aria-label="Lista de notícias"
+      >
+        <!-- NOTÍCIA: edite a foto e os textos neste bloco HTML. -->
+        <article
+          class="story"
+          id="noticia-projetos-tecnologia"
+          data-noticia
+          data-categoria="Tecnologia"
+        >
+          <img
+            class="thumb-image"
+            src="https://images.antihype.com.br/posts/220b3d/maiores-ataques-hackers-2026-vazamentos-93b5d5.webp?w=1600"
+            alt="Maiores ataques hackers de 2026: 11 invasões e vazamentos até setembro"
+            loading="lazy"
+          >
+
+          <div class="story-content">
+            <span class="kicker">Tecnologia</span>
+            <h3>Maiores ataques hackers de 2026: 11 invasões e vazamentos até setembro</h3>
+            <p>
+              Chatbot da Meta entregou contas do Instagram, o Canvas parou em semana de
+              provas e uma checadora de documentos perdeu 153 milhões de carteiras. Em
+              quatro casos, bastou uma credencial válida.
+            </p>
+
+            <p class="meta">
+              13/11/2026 · Redação ETE NEWS
+            </p>
+
+            <details class="story-details">
+              <summary>Leia a matéria completa</summary>
+              <div class="article-body">
+              <p>
+                A tecnologia oferece novas formas de investigar desafios do cotidiano e propor
+                soluções para a comunidade. Este texto é um exemplo de como apresentar
+                projetos desenvolvidos por estudantes.
+              </p>
+              <p>
+                Na versão definitiva do jornal, esta matéria poderá trazer entrevistas com
+                equipes, fotografias de atividades e informações sobre os resultados
+                alcançados.
+              </p>
+              <p>
+                Substitua estes parágrafos por informações conferidas com as fontes e
+                autorizadas para publicação.
+              </p>
+              </div>
+            </details>
+          </div>
+        </article>
+        <!-- NOTÍCIA: edite a foto e os textos neste bloco HTML. -->
+        <article
+          class="story"
+          id="noticia-tempestade-solar"
+          data-noticia
+          data-categoria="Eventos"
+        >
+          <img
+            class="thumb-image"
+            src="https://images.antihype.com.br/posts/2074ff/external/tempestade-solar-g1-fim-de-semana-celular-gps-brasil-c3c2bb.webp?w=1600"
+            alt="Tempestade solar que assusta celulares é G1, a mais fraca da escala da NOAA"
+            loading="lazy"
+          >
+
+          <div class="story-content">
+            <span class="kicker">Eventos</span>
+            <h3>Tempestade solar que assusta celulares é G1, a mais fraca da escala da NOAA</h3>
+            <p>
+              Pico vem de um buraco no Sol e cai das 18h às 21h de quinta e da 0h às 3h de
+              sexta. Ligação e 4G não passam pela camada que ela agita, e aurora fica longe
+              do Brasil.
+            </p>
+
+            <p class="meta">
+              26/11/2026 · Redação ETE NEWS
+            </p>
+
+            <details class="story-details">
+              <summary>Leia a matéria completa</summary>
+              <div class="article-body">
+              <p>
+                A tempestade solar que virou manchete prometendo afetar celulares neste fim de
+                semana é uma G1, o nível mais fraco da escala de 1 a 5 da NOAA, a agência do
+                governo americano que prevê o clima espacial. O pico previsto cai na noite
+                desta quinta (26) e na madrugada de sexta (27), antes do sábado.
+              </p>
+              </div>
+            </details>
+          </div>
+        </article>
+        <!-- NOTÍCIA: edite a foto e os textos neste bloco HTML. -->
+        <article
+          class="story"
+          id="noticia-alemanha-vai-testar"
+          data-noticia
+          data-categoria="Projetos"
+        >
+          <img
+            class="thumb-image"
+            src="https://images.antihype.com.br/posts/d0bcdb/external/fusao-nuclear-laser-100-milhoes-diodos-alemanha-ab5367.webp?w=1200"
+            alt="Alemanha vai testar os 100 milhões de lasers que uma usina de fusão exige"
+            loading="lazy"
+          >
+
+          <div class="story-content">
+            <span class="kicker">Projetos</span>
+            <h3>Alemanha vai testar os 100 milhões de lasers que uma usina de fusão exige</h3>
+            <p>
+              O Ferdinand-Braun-Institut e a PTB, o equivalente alemão do Inmetro, recebem €
+              2,6 milhões para criar o método que aprova os diodos de cada usina e propor
+              uma norma mundial.
+            </p>
+
+            <p class="meta">
+              26/11/2026 · Redação ETE NEWS
+            </p>
+
+            <details class="story-details">
+              <summary>Leia a matéria completa</summary>
+              <div class="article-body">
+              <p>
+                Uma usina de fusão nuclear a laser vai precisar de cerca de 100 milhões de
+                barras de diodo laser, e a Alemanha começou a montar o teste que vai dizer
+                quais delas servem. O projeto se chama ATLase e começou em 1º de outubro de
+                2026.
+              </p>
+              </div>
+            </details>
+          </div>
+        </article>
+        <!-- NOTÍCIA: edite a foto e os textos neste bloco HTML. -->
+        <article
+          class="story"
+          id="noticia-rob-humanoide"
+          data-noticia
+          data-categoria="Escola"
+        >
+          <img
+            class="thumb-image"
+            src="https://images.antihype.com.br/posts/9c3738/external/xpeng-iron-robo-humanoide-preco-carro-eletrico-2027-c513f9.webp?w=1200"
+            alt="Robô humanoide da Xpeng vai custar o mesmo que um carro elétrico. Além de um projeto para escolas professor robô."
+            loading="lazy"
+          >
+
+          <div class="story-content">
+            <span class="kicker">Escola</span>
+            <h3>
+              Robô humanoide da Xpeng vai custar o mesmo que um carro elétrico. Além de um
+              projeto para escolas professor robô.
+            </h3>
+            <p>
+              A montadora chinesa põe o IRON para treinar como vendedor nas próprias lojas
+              no começo de 2027, promete dezenas de milhares de unidades no ano e ainda não
+              deu o número do preço.
+            </p>
+
+            <p class="meta">
+              26/11/2026 · Redação ETE NEWS
+            </p>
+
+            <details class="story-details">
+              <summary>Leia a matéria completa</summary>
+              <div class="article-body">
+              <p>
+                O robô humanoide da Xpeng, o IRON, vai custar mais ou menos o mesmo que um
+                carro elétrico quando chegar ao público, no segundo trimestre de 2027. A
+                montadora chinesa já marcou produção, treino e lançamento. Só o preço ficou
+                sem número.
+              </p>
+              </div>
+            </details>
+          </div>
+        </article>
+        <!-- NOTÍCIA: edite a foto e os textos neste bloco HTML. -->
+        <article
+          class="story"
+          id="noticia-the-sims-4"
+          data-noticia
+          data-categoria="Games"
+        >
+          <img
+            class="thumb-image"
+            src="https://images.antihype.com.br/posts/1c53ff/external/the-sims-4-pacotes-gratis-maker-packs-natal-como-resgatar-bd7c46.webp?w=1200"
+            alt="The Sims 4 dá pacotes grátis de criadores até 14 de janeiro"
+            loading="lazy"
+          >
+
+          <div class="story-content">
+            <span class="kicker">Games</span>
+            <h3>The Sims 4 dá pacotes grátis de criadores até 14 de janeiro</h3>
+            <p>
+              O Rock &amp; Carry, de Bostyny, abre a temporada a 0 Moola no Marketplace. A
+              EA promete oito semanas, e a lista da Polygon soma 13 pacotes, às segundas e
+              quintas.
+            </p>
+
+            <p class="meta">
+              26/11/2026 · Redação ETE NEWS
+            </p>
+
+            <details class="story-details">
+              <summary>Leia a matéria completa</summary>
+              <div class="article-body">
+              <p>
+                A EA começou nesta quinta (26) a liberar, um de cada vez, pacotes grátis do
+                The Sims 4 feitos por criadores da comunidade, e a temporada vai de 26 de
+                novembro a 14 de janeiro. O primeiro, Rock &amp; Carry, já sai a 0 Moola no
+                Marketplace, a loja que fica dentro do jogo.
+              </p>
+              </div>
+            </details>
+          </div>
+        </article>
+        <p class="empty" id="mensagem-vazia" hidden>
+          Nenhuma notícia encontrada. Experimente outro termo.
+        </p>
+      </section>
+
+      <!-- =======================================================
+           ÁREA 04 — SOBRE O PROJETO
+           Edite equipe, professor e informações da escola aqui.
+      ======================================================== -->
+      <section class="about" id="sobre">
+        <div>
+          <h2>Sobre o ETE NEWS</h2>
+
+          <p>
+            O ETE NEWS é um trabalho escolar desenvolvido para divulgar
+            notícias, talentos e iniciativas da comunidade escolar em
+            Arcoverde, Pernambuco.
+          </p>
+
+          <div class="school-info">
+            <p class="school-title">
+              ETE — Escola Técnica Estadual · Arcoverde - PE
+            </p>
+
+            <p><strong>Professor:</strong> Wellygton Carvalho</p>
+            <p><strong>Curso:</strong> Desenvolvimento de Sistemas</p>
+            <p><strong>Módulo:</strong> 2</p>
+            <p><strong>Desenvolvido por:</strong> Angélica, Gabriele e Kayko</p>
+          </div>
+        </div>
+
+        <aside>
+          <strong>Nota editorial</strong>
+          <p>
+            Site de demonstração. Confira as informações e as fontes
+            antes de publicar notícias reais.
+          </p>
+        </aside>
+      </section>
+    </main>
+
+    <!-- =========================================================
+         ÁREA 05 — RODAPÉ
+    ========================================================== -->
+    <footer class="wrap">
+      <div>
+        <strong>ETE NEWS</strong>
+        <div>Jornal estudantil · Arcoverde, PE</div>
+      </div>
+
+      <div>
+        Professor: Wellygton Carvalho · Desenvolvimento de Sistemas · Módulo 2
+        <br>
+        Desenvolvido por: Angélica · Gabriele · Kayko
+      </div>
+    </footer>
+
+    <!-- =========================================================
+         ÁREA 06 — JAVASCRIPT
+         Somente interações: filtro por categoria e busca.
+         Todo o conteúdo está no HTML; todo o visual está no CSS.
+    ========================================================== -->
+    <script src="js/app.js" defer></script>
+  </body>
 </html>
