@@ -1,39 +1,56 @@
 <!DOCTYPE html>
+<!-- TAG <html>: elemento raiz; lang informa o idioma principal do documento. -->
 <html lang="pt-BR">
+  <!-- TAG <head>: guarda configurações, título, metadados e links de arquivos. -->
   <head>
+    <!-- TAG <meta>: fornece informações técnicas ao navegador.
+         charset: define a codificação de caracteres para exibir acentos corretamente. -->
     <meta charset="UTF-8">
+    <!-- meta viewport: ajusta a largura da página à tela de celulares e tablets. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#f5f1e8">
     <meta
       name="description"
       content="ETE NEWS — jornal estudantil da ETE Arcoverde, Pernambuco."
     >
+    <!-- TAG <title>: texto que aparece na aba do navegador. -->
     <title>ETE NEWS | Jornal Estudantil de Arcoverde</title>
 
     <!-- CSS: todas as cores, fontes, tamanhos e layouts são definidos aqui. -->
+    <!-- TAG <link>: conecta um arquivo externo.
+         rel="stylesheet": informa que o arquivo conectado é uma folha CSS.
+         href: caminho do arquivo CSS. -->
     <link rel="stylesheet" href="css/style.css">
   </head>
 
+  <!-- TAG <body>: contém tudo o que pode aparecer na página. -->
   <body>
     <!-- =========================================================
          ÁREA 01 — CABEÇALHO E IDENTIDADE DO JORNAL
          Edite o nome, subtítulo e identificação diretamente aqui.
     ========================================================== -->
+    <!-- TAG <header>: agrupa o cabeçalho do site, como identificação e menu. -->
     <header>
+      <!-- TAG <div class="top">: cria um bloco/contêiner para organizar o topo. -->
       <div class="top">
+        <!-- TAG <div class="wrap">: limita a largura e centraliza o conteúdo. -->
         <div class="wrap">
           <span>JORNAL ESTUDANTIL · ARCOVERDE, PERNAMBUCO</span>
           <span>EDIÇÃO DIGITAL</span>
         </div>
       </div>
 
+      <!-- TAG <div>: agrupa logotipo, subtítulo e identificação do jornal. -->
+      <!-- TAG <div class="mast">: área central da marca, título e subtítulo. -->
       <div class="mast wrap">
         <small>INFORMAÇÃO · EDUCAÇÃO · COMUNIDADE</small>
 
+        <!-- TAG <h1>: título principal da página; normalmente existe um por página. -->
         <h1>
           ETE NEWS
         </h1>
 
+        <!-- TAG <p>: parágrafo de texto. -->
         <p>VOZES, HISTÓRIAS E IDEIAS DA ETE ARCOVERDE</p>
       </div>
 
@@ -43,9 +60,23 @@
            ÁREA 02 — MENU E BUSCA
            Os links abrem em nova aba. O JavaScript apenas filtra.
       ======================================================== -->
+      <!--
+        TAG <nav>: área de navegação do site.
+        aria-label: nome acessível da navegação para leitores de tela.
+      -->
       <nav aria-label="Categorias das notícias">
         <div class="wrap navinner">
+          <!-- TAG <div>: agrupa os links do menu.
+               class: conecta o grupo às regras visuais do CSS.
+               id: identificador único usado pelo CSS ou JavaScript. -->
           <div class="navlinks" id="categorias">
+          <!--
+            TAG <a>: cria um link clicável.
+            href: endereço que será aberto.
+            target="_blank": abre o link em uma nova aba.
+            rel="noopener noreferrer": proteção ao abrir nova aba.
+            data-cat: informa ao JavaScript qual categoria este link representa.
+          -->
           <a
             data-cat="Todas"
             href="index.html?categoria=Todas"
@@ -96,7 +127,21 @@
           </a>
           </div>
 
+          <!--
+            TAG <form>: agrupa os controles de pesquisa.
+            class: aplica o estilo visual definido no CSS.
+            id: identifica este formulário para o JavaScript.
+            role="search": informa que o formulário é uma área de pesquisa.
+          -->
           <form class="search" id="busca" role="search">
+            <!--
+              TAG <input>: campo onde o visitante digita a pesquisa.
+              type="search": define um campo próprio para pesquisa.
+              id: identificador usado pelo JavaScript.
+              placeholder: texto de orientação exibido antes da digitação.
+              aria-label: descrição acessível para leitores de tela.
+              autocomplete: controla sugestões automáticas do navegador.
+            -->
             <input
               type="search"
               id="termo"
@@ -105,6 +150,11 @@
               autocomplete="off"
             >
 
+            <!--
+              TAG <button>: botão que envia/aciona a pesquisa.
+              type="submit": indica que o botão envia o formulário.
+              aria-label: nome acessível do botão.
+            -->
             <button type="submit" aria-label="Pesquisar">
               Buscar
             </button>
@@ -117,7 +167,13 @@
          ÁREA 03 — CONTEÚDO PRINCIPAL
          As notícias, textos e fotos são editados neste próprio HTML.
     ========================================================== -->
+    <!--
+      TAG <main>: conteúdo principal da página.
+      class: aplica o estilo e o alinhamento do CSS.
+      id: ponto de referência para links e navegação interna.
+    -->
     <main class="wrap" id="conteudo">
+      <!-- TAG <div class="edition">: faixa de identificação da edição e da escola. -->
       <div class="edition">
         <span>EDIÇÃO DIGITAL · JORNAL ESTUDANTIL</span>
         <span>ETE — ESCOLA TÉCNICA ESTADUAL · ARCOVERDE / PE</span>
@@ -125,14 +181,25 @@
 
       <!-- ÁREA 03A — NOTÍCIA EM DESTAQUE -->
       <!-- DESTAQUE PRINCIPAL: altere a foto e os textos diretamente neste bloco HTML. -->
+      <!--
+        TAG <section>: seção temática do conteúdo.
+        class="lead": estilo visual de notícia em destaque.
+        id="destaque": identificador desta seção.
+        data-destaque: marcador lido pelo JavaScript para filtrar o destaque.
+        data-categoria: categoria usada pelo filtro.
+      -->
       <section
         class="lead"
         id="destaque"
         data-destaque
         data-categoria="Tecnologia"
       >
+        <!-- TAG <div>: contêiner que agrupa os textos do destaque. -->
         <div class="lead-copy">
+          <!-- TAG <span>: marca um trecho pequeno de texto sem criar um bloco novo.
+               class="kicker": aplica o estilo de rótulo/categoria. -->
           <span class="kicker">DESTAQUE · Tecnologia</span>
+          <!-- TAG <h2>: título de segundo nível, usado no destaque e nas seções. -->
           <h2>Maiores ataques hackers de 2026: 11 invasões e vazamentos até setembro</h2>
           <p>
             Chatbot da Meta entregou contas do Instagram, o Canvas parou em semana de
@@ -142,8 +209,14 @@
           <p class="meta">
             Por Redação ETE NEWS · 13/11/2026
           </p>
+          <!--
+            TAG <details>: cria uma área que pode ser aberta e fechada.
+            class: aplica a aparência definida no CSS.
+            TAG <summary>: texto clicável que abre/fecha o conteúdo de details.
+          -->
           <details class="story-details">
             <summary>Leia a matéria completa</summary>
+            <!-- TAG <div class="article-body">: envolve os parágrafos da matéria completa. -->
             <div class="article-body">
             <p>
               A tecnologia oferece novas formas de investigar desafios do cotidiano e propor
@@ -163,6 +236,13 @@
           </details>
         </div>
 
+        <!--
+          TAG <img>: exibe a fotografia do destaque.
+          src: endereço da imagem; troque este valor para substituir a foto.
+          alt: descrição da imagem para acessibilidade.
+          loading="eager": solicita carregamento imediato da imagem principal.
+          class: conecta a imagem às regras visuais do CSS.
+        -->
         <img
           class="lead-image"
           src="https://images.antihype.com.br/posts/220b3d/maiores-ataques-hackers-2026-vazamentos-93b5d5.webp?w=1600"
@@ -172,11 +252,18 @@
       </section>
 
       <!-- ÁREA 03B — LISTA DE NOTÍCIAS -->
+      <!-- TAG <div class="sectionhead">: agrupa o título da lista e o contador. -->
       <div class="sectionhead">
         <h2 id="titulo-noticias">Últimas notícias</h2>
         <span id="contador">5 matéria(s)</span>
       </div>
 
+      <!--
+        TAG <section>: agrupa a lista de notícias.
+        id: identificador da lista.
+        aria-live: avisa leitores de tela quando os resultados mudarem.
+        aria-label: descreve a finalidade desta seção.
+      -->
       <section
         class="newsgrid"
         id="noticias"
@@ -184,12 +271,25 @@
         aria-label="Lista de notícias"
       >
         <!-- NOTÍCIA: edite a foto e os textos neste bloco HTML. -->
+        <!--
+          TAG <article>: representa uma notícia independente.
+          class: aplica o estilo do cartão.
+          id: identificador exclusivo desta notícia.
+          data-noticia: marca o cartão para o filtro JavaScript.
+          data-categoria: categoria usada para filtrar o cartão.
+        -->
         <article
           class="story"
           id="noticia-projetos-tecnologia"
           data-noticia
           data-categoria="Tecnologia"
         >
+          <!--
+            TAG <img>: foto do cartão da notícia.
+            src: altere o caminho/URL para trocar a fotografia.
+            alt: descrição da fotografia.
+            loading="lazy": carrega a imagem quando estiver próxima da tela.
+          -->
           <img
             class="thumb-image"
             src="https://images.antihype.com.br/posts/220b3d/maiores-ataques-hackers-2026-vazamentos-93b5d5.webp?w=1600"
@@ -197,6 +297,7 @@
             loading="lazy"
           >
 
+          <!-- TAG <div>: agrupa título, resumo, data e texto da notícia. -->
           <div class="story-content">
             <span class="kicker">Tecnologia</span>
             <h3>Maiores ataques hackers de 2026: 11 invasões e vazamentos até setembro</h3>
@@ -210,9 +311,16 @@
               13/11/2026 · Redação ETE NEWS
             </p>
 
-            <details class="story-details">
+            <!--
+            TAG <details>: cria uma área que pode ser aberta e fechada.
+            class: aplica a aparência definida no CSS.
+            TAG <summary>: texto clicável que abre/fecha o conteúdo de details.
+          -->
+          <details class="story-details">
               <summary>Leia a matéria completa</summary>
-              <div class="article-body">
+              <!-- TAG <div class="article-body">: envolve os parágrafos da matéria completa. -->
+            <div class="article-body">
+              <!-- TAG <p>: cada parágrafo organiza um trecho do texto da matéria. -->
               <p>
                 A tecnologia oferece novas formas de investigar desafios do cotidiano e propor
                 soluções para a comunidade. Este texto é um exemplo de como apresentar
@@ -232,12 +340,25 @@
           </div>
         </article>
         <!-- NOTÍCIA: edite a foto e os textos neste bloco HTML. -->
+        <!--
+          TAG <article>: representa uma notícia independente.
+          class: aplica o estilo do cartão.
+          id: identificador exclusivo desta notícia.
+          data-noticia: marca o cartão para o filtro JavaScript.
+          data-categoria: categoria usada para filtrar o cartão.
+        -->
         <article
           class="story"
           id="noticia-tempestade-solar"
           data-noticia
           data-categoria="Eventos"
         >
+          <!--
+            TAG <img>: foto do cartão da notícia.
+            src: altere o caminho/URL para trocar a fotografia.
+            alt: descrição da fotografia.
+            loading="lazy": carrega a imagem quando estiver próxima da tela.
+          -->
           <img
             class="thumb-image"
             src="https://images.antihype.com.br/posts/2074ff/external/tempestade-solar-g1-fim-de-semana-celular-gps-brasil-c3c2bb.webp?w=1600"
@@ -245,6 +366,7 @@
             loading="lazy"
           >
 
+          <!-- TAG <div>: agrupa título, resumo, data e texto da notícia. -->
           <div class="story-content">
             <span class="kicker">Eventos</span>
             <h3>Tempestade solar que assusta celulares é G1, a mais fraca da escala da NOAA</h3>
@@ -258,9 +380,15 @@
               26/11/2026 · Redação ETE NEWS
             </p>
 
-            <details class="story-details">
+            <!--
+            TAG <details>: cria uma área que pode ser aberta e fechada.
+            class: aplica a aparência definida no CSS.
+            TAG <summary>: texto clicável que abre/fecha o conteúdo de details.
+          -->
+          <details class="story-details">
               <summary>Leia a matéria completa</summary>
-              <div class="article-body">
+              <!-- TAG <div class="article-body">: envolve os parágrafos da matéria completa. -->
+            <div class="article-body">
               <p>
                 A tempestade solar que virou manchete prometendo afetar celulares neste fim de
                 semana é uma G1, o nível mais fraco da escala de 1 a 5 da NOAA, a agência do
@@ -272,12 +400,25 @@
           </div>
         </article>
         <!-- NOTÍCIA: edite a foto e os textos neste bloco HTML. -->
+        <!--
+          TAG <article>: representa uma notícia independente.
+          class: aplica o estilo do cartão.
+          id: identificador exclusivo desta notícia.
+          data-noticia: marca o cartão para o filtro JavaScript.
+          data-categoria: categoria usada para filtrar o cartão.
+        -->
         <article
           class="story"
           id="noticia-alemanha-vai-testar"
           data-noticia
           data-categoria="Projetos"
         >
+          <!--
+            TAG <img>: foto do cartão da notícia.
+            src: altere o caminho/URL para trocar a fotografia.
+            alt: descrição da fotografia.
+            loading="lazy": carrega a imagem quando estiver próxima da tela.
+          -->
           <img
             class="thumb-image"
             src="https://images.antihype.com.br/posts/d0bcdb/external/fusao-nuclear-laser-100-milhoes-diodos-alemanha-ab5367.webp?w=1200"
@@ -285,6 +426,7 @@
             loading="lazy"
           >
 
+          <!-- TAG <div>: agrupa título, resumo, data e texto da notícia. -->
           <div class="story-content">
             <span class="kicker">Projetos</span>
             <h3>Alemanha vai testar os 100 milhões de lasers que uma usina de fusão exige</h3>
@@ -298,9 +440,15 @@
               26/11/2026 · Redação ETE NEWS
             </p>
 
-            <details class="story-details">
+            <!--
+            TAG <details>: cria uma área que pode ser aberta e fechada.
+            class: aplica a aparência definida no CSS.
+            TAG <summary>: texto clicável que abre/fecha o conteúdo de details.
+          -->
+          <details class="story-details">
               <summary>Leia a matéria completa</summary>
-              <div class="article-body">
+              <!-- TAG <div class="article-body">: envolve os parágrafos da matéria completa. -->
+            <div class="article-body">
               <p>
                 Uma usina de fusão nuclear a laser vai precisar de cerca de 100 milhões de
                 barras de diodo laser, e a Alemanha começou a montar o teste que vai dizer
@@ -312,12 +460,25 @@
           </div>
         </article>
         <!-- NOTÍCIA: edite a foto e os textos neste bloco HTML. -->
+        <!--
+          TAG <article>: representa uma notícia independente.
+          class: aplica o estilo do cartão.
+          id: identificador exclusivo desta notícia.
+          data-noticia: marca o cartão para o filtro JavaScript.
+          data-categoria: categoria usada para filtrar o cartão.
+        -->
         <article
           class="story"
           id="noticia-rob-humanoide"
           data-noticia
           data-categoria="Escola"
         >
+          <!--
+            TAG <img>: foto do cartão da notícia.
+            src: altere o caminho/URL para trocar a fotografia.
+            alt: descrição da fotografia.
+            loading="lazy": carrega a imagem quando estiver próxima da tela.
+          -->
           <img
             class="thumb-image"
             src="https://images.antihype.com.br/posts/9c3738/external/xpeng-iron-robo-humanoide-preco-carro-eletrico-2027-c513f9.webp?w=1200"
@@ -325,6 +486,7 @@
             loading="lazy"
           >
 
+          <!-- TAG <div>: agrupa título, resumo, data e texto da notícia. -->
           <div class="story-content">
             <span class="kicker">Escola</span>
             <h3>
@@ -341,9 +503,15 @@
               26/11/2026 · Redação ETE NEWS
             </p>
 
-            <details class="story-details">
+            <!--
+            TAG <details>: cria uma área que pode ser aberta e fechada.
+            class: aplica a aparência definida no CSS.
+            TAG <summary>: texto clicável que abre/fecha o conteúdo de details.
+          -->
+          <details class="story-details">
               <summary>Leia a matéria completa</summary>
-              <div class="article-body">
+              <!-- TAG <div class="article-body">: envolve os parágrafos da matéria completa. -->
+            <div class="article-body">
               <p>
                 O robô humanoide da Xpeng, o IRON, vai custar mais ou menos o mesmo que um
                 carro elétrico quando chegar ao público, no segundo trimestre de 2027. A
@@ -355,12 +523,25 @@
           </div>
         </article>
         <!-- NOTÍCIA: edite a foto e os textos neste bloco HTML. -->
+        <!--
+          TAG <article>: representa uma notícia independente.
+          class: aplica o estilo do cartão.
+          id: identificador exclusivo desta notícia.
+          data-noticia: marca o cartão para o filtro JavaScript.
+          data-categoria: categoria usada para filtrar o cartão.
+        -->
         <article
           class="story"
           id="noticia-the-sims-4"
           data-noticia
           data-categoria="Games"
         >
+          <!--
+            TAG <img>: foto do cartão da notícia.
+            src: altere o caminho/URL para trocar a fotografia.
+            alt: descrição da fotografia.
+            loading="lazy": carrega a imagem quando estiver próxima da tela.
+          -->
           <img
             class="thumb-image"
             src="https://images.antihype.com.br/posts/1c53ff/external/the-sims-4-pacotes-gratis-maker-packs-natal-como-resgatar-bd7c46.webp?w=1200"
@@ -368,6 +549,7 @@
             loading="lazy"
           >
 
+          <!-- TAG <div>: agrupa título, resumo, data e texto da notícia. -->
           <div class="story-content">
             <span class="kicker">Games</span>
             <h3>The Sims 4 dá pacotes grátis de criadores até 14 de janeiro</h3>
@@ -381,9 +563,15 @@
               26/11/2026 · Redação ETE NEWS
             </p>
 
-            <details class="story-details">
+            <!--
+            TAG <details>: cria uma área que pode ser aberta e fechada.
+            class: aplica a aparência definida no CSS.
+            TAG <summary>: texto clicável que abre/fecha o conteúdo de details.
+          -->
+          <details class="story-details">
               <summary>Leia a matéria completa</summary>
-              <div class="article-body">
+              <!-- TAG <div class="article-body">: envolve os parágrafos da matéria completa. -->
+            <div class="article-body">
               <p>
                 A EA começou nesta quinta (26) a liberar, um de cada vez, pacotes grátis do
                 The Sims 4 feitos por criadores da comunidade, e a temporada vai de 26 de
@@ -394,6 +582,8 @@
             </details>
           </div>
         </article>
+        <!-- TAG <p>: mensagem exibida quando a busca não encontra notícias.
+             hidden: mantém o aviso oculto até o JavaScript precisar mostrá-lo. -->
         <p class="empty" id="mensagem-vazia" hidden>
           Nenhuma notícia encontrada. Experimente outro termo.
         </p>
@@ -403,6 +593,7 @@
            ÁREA 04 — SOBRE O PROJETO
            Edite equipe, professor e informações da escola aqui.
       ======================================================== -->
+      <!-- TAG <section>: seção "Sobre" com informações do projeto e da equipe. -->
       <section class="about" id="sobre">
         <div>
           <h2>Sobre o ETE NEWS</h2>
@@ -413,11 +604,13 @@
             Arcoverde, Pernambuco.
           </p>
 
+          <!-- TAG <div class="school-info">: agrupa os dados da escola e do trabalho. -->
           <div class="school-info">
             <p class="school-title">
               ETE — Escola Técnica Estadual · Arcoverde - PE
             </p>
 
+            <!-- TAG <strong>: destaca um texto com importância semântica (negrito). -->
             <p><strong>Professor:</strong> Wellygton Carvalho</p>
             <p><strong>Curso:</strong> Desenvolvimento de Sistemas</p>
             <p><strong>Módulo:</strong> 2</p>
@@ -425,6 +618,7 @@
           </div>
         </div>
 
+        <!-- TAG <aside>: conteúdo complementar, neste caso a nota editorial. -->
         <aside>
           <strong>Nota editorial</strong>
           <p>
@@ -438,6 +632,7 @@
     <!-- =========================================================
          ÁREA 05 — RODAPÉ
     ========================================================== -->
+    <!-- TAG <footer>: rodapé com créditos e informações finais do site. -->
     <footer class="wrap">
       <div>
         <strong>ETE NEWS</strong>
@@ -446,6 +641,7 @@
 
       <div>
         Professor: Wellygton Carvalho · Desenvolvimento de Sistemas · Módulo 2
+        <!-- TAG <br>: quebra a linha sem iniciar um novo parágrafo. -->
         <br>
         Desenvolvido por: Angélica · Gabriele · Kayko
       </div>
@@ -456,6 +652,11 @@
          Somente interações: filtro por categoria e busca.
          Todo o conteúdo está no HTML; todo o visual está no CSS.
     ========================================================== -->
+    <!--
+      TAG <script>: conecta o arquivo JavaScript que controla as interações.
+      src: caminho do arquivo JavaScript.
+      defer: executa o script depois que o HTML for interpretado.
+    -->
     <script src="js/app.js" defer></script>
   </body>
 </html>
