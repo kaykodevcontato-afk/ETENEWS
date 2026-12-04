@@ -105,5 +105,28 @@ formularioBusca.addEventListener('submit', (evento) => {
     filtrarNoticias();
 });
 
-/* 6. APLICA A CATEGORIA INFORMADA NA URL AO ABRIR A PÁGINA. */
+/* 6. ALTERNAR ENTRE O SITE ESTILIZADO E O HTML PURO. */
+const folhaDeEstilo = document.querySelector('link[rel="stylesheet"]');
+const botaoAlternarCss = document.getElementById('alternar-css');
+
+botaoAlternarCss.addEventListener('click', () => {
+    /* disabled=true desativa a folha CSS sem remover o arquivo da página. */
+    folhaDeEstilo.disabled = !folhaDeEstilo.disabled;
+
+    const cssDesativado = folhaDeEstilo.disabled;
+
+    /* Atualiza a acessibilidade e a descrição da ação do botão. */
+    botaoAlternarCss.setAttribute('aria-pressed', String(cssDesativado));
+    botaoAlternarCss.setAttribute(
+        'aria-label',
+        cssDesativado
+            ? 'Ativar estilos e voltar ao visual do site'
+            : 'Desativar estilos e visualizar HTML puro'
+    );
+    botaoAlternarCss.title = cssDesativado
+        ? 'Ativar CSS novamente'
+        : 'Visualizar HTML puro';
+});
+
+/* 7. APLICA A CATEGORIA INFORMADA NA URL AO ABRIR A PÁGINA. */
 filtrarNoticias();

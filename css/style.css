@@ -96,6 +96,26 @@ button,input {
     margin:11px 0
 }
 
+/* BOTÃO DISFARÇADO: mantém a letra T integrada ao título do jornal. */
+.mast h1 .css-toggle {
+    appearance:none;
+    border:0;
+    padding:0;
+    margin:0;
+    background:transparent;
+    color:inherit;
+    font:inherit;
+    letter-spacing:inherit;
+    line-height:inherit;
+    cursor:pointer;
+    vertical-align:baseline
+}
+
+.mast h1 .css-toggle:focus-visible {
+    outline:2px dashed currentColor;
+    outline-offset:5px
+}
+
 .mast p {
     font-size:14px;
     letter-spacing:.08em;

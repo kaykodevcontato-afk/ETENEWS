@@ -47,7 +47,22 @@
 
         <!-- TAG <h1>: título principal da página; normalmente existe um por página. -->
         <h1>
-          ETE NEWS
+          E
+          <!--
+            BOTÃO DISFARÇADO: a letra T alterna entre o site estilizado e o HTML puro.
+            type="button": evita enviar formulários.
+            aria-label: explica a função para leitores de tela.
+            aria-pressed: informa se o CSS está desativado (modo HTML puro).
+          -->
+          <button
+            class="css-toggle"
+            id="alternar-css"
+            type="button"
+            aria-label="Desativar estilos e visualizar HTML puro"
+            aria-pressed="false"
+            title="Alternar visualização HTML/CSS"
+          >T</button>
+          E NEWS
         </h1>
 
         <!-- TAG <p>: parágrafo de texto. -->
