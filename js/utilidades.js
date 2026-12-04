@@ -58,6 +58,7 @@ function montarImagem(noticia, classe) {
             <img
                 src="${escaparHTML(noticia.imagem)}"
                 alt="Imagem da notícia: ${escaparHTML(noticia.titulo)}"
+                title="Esta é uma imagem do ETE NEWS."
                 loading="lazy"
                 onerror="this.style.display='none'"
             >
