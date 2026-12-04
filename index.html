@@ -1,342 +1,190 @@
-
-
 <!DOCTYPE html>
 <html lang="pt-BR">
-
-<head>
-    <meta charset="utf-8"/>
-    <meta content="width=device-width, initial-scale=1" name="viewport"/>
-    <meta content="#f5f1e8" name="theme-color"/>
-    <meta name="description" content="ETE NEWS — jornal estudantil independente da ETE Arcoverde, PE."/>
-
-    <title>ETE NEWS | Jornal Estudantil de Arcoverde</title>
-
-    <link href="css/style.css" rel="stylesheet"/>
-</head>
-
-<body>
-
-    <!-- ACESSIBILIDADE -->
-    <a class="skip" href="#conteudo">
-        Pular para o conteúdo
-    </a>
-
-    <!-- ===================================================
-         CABEÇALHO
-    ==================================================== -->
-
-    <header>
-
-        <div class="top">
-            <div class="wrap">
-
-                <span>
-                    JORNAL ESTUDANTIL &bull; ARCOVERDE, PERNAMBUCO
-                </span>
-
-                <span id="data-hoje"></span>
-
-            </div>
-        </div>
-
-        <!-- IDENTIDADE DO JORNAL -->
-
-        <div class="mast wrap">
-
-            <small>
-                INFORMAÇÃO &bull; EDUCAÇÃO &bull; COMUNIDADE
-            </small>
-
-            <h1>
-                E<button
-                    class="html-mode-trigger"
-                    id="alternar-html"
-                    type="button"
-                    aria-pressed="false"
-                    aria-label="Ativar visualização somente em HTML"
-                    title="Alternar visualização HTML"
-                >T</button>E NEWS
-            </h1>
-
-            <p>
-                VOZES, HISTÓRIAS E IDEIAS DA ETE ARCOVERDE
-            </p>
-
-        </div>
-
-        <div class="wrap double"></div>
-
-        <!-- ===================================================
-             MENU DE NAVEGAÇÃO
-
-             Os links utilizam parâmetros de URL para selecionar
-             as categorias das notícias.
-
-             O CSS controla a aparência visual dos links.
-        ==================================================== -->
-
-        <nav aria-label="Categorias das notícias">
-
-            <div class="wrap navinner">
-
-                <div class="navlinks" id="categorias">
-
-                    <!--
-                    MENU ALTERNATIVO COM BOTÕES HTML — EXEMPLO
-
-                    <button type="button" data-cat="Todas">Todas</button>
-                    <button type="button" data-cat="Escola">Escola</button>
-                    <button type="button" data-cat="Tecnologia">Tecnologia</button>
-                    <button type="button" data-cat="Projetos">Projetos</button>
-                    <button type="button" data-cat="Eventos">Eventos</button>
-                    <button type="button" data-cat="Games">Games</button>
-
-                    -->
-
-                    <!-- MENU ATIVO COM LINKS DE NAVEGAÇÃO -->
-
-                    <a data-cat="Todas"
-                       href="index.html?categoria=Todas">
-                        Todas
-                    </a>
-
-                    <a data-cat="Escola"
-                       href="index.html?categoria=Escola">
-                        Escola
-                    </a>
-
-                    <a data-cat="Tecnologia"
-                       href="index.html?categoria=Tecnologia">
-                        Tecnologia
-                    </a>
-
-                    <a data-cat="Projetos"
-                       href="index.html?categoria=Projetos">
-                        Projetos
-                    </a>
-
-                    <a data-cat="Eventos"
-                       href="index.html?categoria=Eventos">
-                        Eventos
-                    </a>
-
-                    <a data-cat="Games"
-                       href="index.html?categoria=Games">
-                        Games
-                    </a>
-
-                </div>
-
-                <!-- PESQUISA -->
-
-                <form class="search" id="busca" role="search">
-
-                    <input
-                        aria-label="Buscar notícias"
-                        autocomplete="off"
-                        id="termo"
-                        placeholder="Buscar notícia..."
-                    />
-
-                    <button
-                        aria-label="Pesquisar"
-                        type="submit"
-                    >
-                        &#8981;
-                    </button>
-
-                </form>
-
-            </div>
-
-        </nav>
-
-    </header>
-
-    <!-- ===================================================
-         CONTEÚDO PRINCIPAL
-    ==================================================== -->
-
-    <main class="wrap" id="conteudo">
-
-        <!-- IDENTIFICAÇÃO DA EDIÇÃO -->
-
-        <div class="edition">
-
-            <span>
-                EDIÇÃO DIGITAL &bull; CONTEÚDO DE DEMONSTRAÇÃO
-            </span>
-
-            <span>
-                ETE &mdash; ESCOLA TÉCNICA ESTADUAL &bull; ARCOVERDE / PE
-            </span>
-
-        </div>
-
-        <!-- NOTÍCIA EM DESTAQUE -->
-
-        <section
-            aria-label="Notícia em destaque"
-            class="lead"
-            id="destaque"
-        >
-        </section>
-
-        <!-- TÍTULO DAS NOTÍCIAS -->
-
-        <div class="sectionhead">
-
-            <h2 id="titulo-noticias">
-                Últimas notícias
-            </h2>
-
-            <span id="contador"></span>
-
-        </div>
-
-        <!-- LISTAGEM DE NOTÍCIAS -->
-
-        <section
-            aria-live="polite"
-            class="newsgrid"
-            id="noticias"
-        >
-        </section>
-
-        <!-- ===================================================
-             SOBRE O PROJETO
-        ==================================================== -->
-
-        <section class="about" id="sobre">
-
-            <div>
-
-                <h2>
-                    Sobre o ETE NEWS
-                </h2>
-
-                <p>
-                    O ETE NEWS é um trabalho escolar desenvolvido por
-                    Angélica, Gabriela e Kayko, apresentado como projeto
-                    demonstrativo de jornal digital estudantil dedicado
-                    à divulgação de notícias, talentos e iniciativas da
-                    comunidade escolar em Arcoverde, Pernambuco.
-
-                    O portal pode ser atualizado pelos responsáveis
-                    diretamente no código.
-                </p>
-
-                <!-- IDENTIFICAÇÃO ESCOLAR -->
-
-                <div
-                    aria-label="Identificação do trabalho escolar"
-                    class="school-info"
-                >
-
-                    <p class="school-title">
-                        ETE &mdash; Escola Técnica Estadual
-                        &bull; Arcoverde - PE
-                    </p>
-
-                    <p>
-                        <strong>Professor:</strong>
-                        Wellygton Carvalho
-                    </p>
-
-                    <p>
-                        <strong>Curso:</strong>
-                        Desenvolvimento de Sistemas
-                    </p>
-
-                    <p>
-                        <strong>Módulo:</strong>
-                        2
-                    </p>
-
-                    <p>
-                        <strong>Desenvolvido por:</strong>
-                        Angélica, Gabriela e Kayko
-                    </p>
-
-                </div>
-
-            </div>
-
-            <!-- NOTA EDITORIAL -->
-
-            <aside>
-
-                <strong>
-                    Nota editorial
-                </strong>
-
-                <div>
-                    Site de demonstração. As matérias exibidas são
-                    exemplos fictícios e não representam comunicados
-                    oficiais da escola.
-
-                    Trabalho escolar demonstrativo, sem vínculo
-                    institucional oficial declarado.
-                </div>
-
-            </aside>
-
-        </section>
-
-    </main>
-
-    <!-- ===================================================
-         RODAPÉ
-    ==================================================== -->
-
-    <footer class="wrap">
-
-        <div>
-
-            <strong>
-                ETE NEWS
-            </strong>
-
-            <div>
-                Jornal estudantil &bull; Arcoverde, PE
-            </div>
-
-        </div>
-
-        <div>
-
-            Professor: Wellygton Carvalho
-            &bull; Desenvolvimento de Sistemas
-            &bull; Módulo 2
-
-            <br/>
-
-            Desenvolvido por:
-            Angélica &bull; Gabriela &bull; Kayko
-
-        </div>
-
-    </footer>
-
-    <!-- ===================================================
-         ARQUIVOS JAVASCRIPT
-
-         Ordem de carregamento:
-         1. Notícias
-         2. Utilidades
-         3. Aplicação e navegação
-         4. Modo HTML
-    ==================================================== -->
-
-    <script defer src="js/noticias.js"></script>
-
-    <script defer src="js/utilidades.js"></script>
-
-    <script defer src="js/app.js"></script>
-
-    <script defer src="js/modo-html.js"></script>
-
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <meta content="#f5f1e8" name="theme-color"/>
+  <meta name="description" content="ETE NEWS — jornal estudantil independente da ETE Arcoverde, PE."/>
+  <title>
+   ETE NEWS | Jornal Estudantil de Arcoverde
+  </title>
+  <link href="css/style.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <a class="skip" href="#conteudo">
+   Pular para o conte&uacute;do
+  </a>
+  <!-- CABEÇALHO: nome do jornal, data e menu -->
+  <!-- CABEÇALHO: identidade do jornal, data e navegação por categorias. -->
+<header>
+   <div class="top">
+    <div class="wrap">
+     <span>
+      JORNAL ESTUDANTIL &bull; ARCOVERDE, PERNAMBUCO
+     </span>
+     <span id="data-hoje">
+     </span>
+    </div>
+   </div>
+   <div class="mast wrap">
+    <small>
+     INFORMA&Ccedil;&Atilde;O &bull; EDUCA&Ccedil;&Atilde;O &bull; COMUNIDADE
+    </small>
+    <h1>
+     E<button class="html-mode-trigger" id="alternar-html" type="button" aria-pressed="false" aria-label="Ativar visualização somente em HTML" title="Alternar visualização HTML">T</button>E NEWS
+    </h1>
+    <p>
+     VOZES, HIST&Oacute;RIAS E IDEIAS DA ETE ARCOVERDE
+    </p>
+   </div>
+   <div class="wrap double">
+   </div>
+   <!-- Os menus abrem em novas abas. Para adicionar um menu, inclua também em js/app.js. -->
+   <nav aria-label="Categorias das not&iacute;cias">
+    <div class="wrap navinner">
+     <div class="navlinks" id="categorias">
+      <a data-cat="Todas" href="index.html?categoria=Todas" target="_blank" rel="noopener noreferrer">
+       Todas
+      </a>
+      <a data-cat="Escola" href="index.html?categoria=Escola" target="_blank" rel="noopener noreferrer">
+       Escola
+      </a>
+      <a data-cat="Tecnologia" href="index.html?categoria=Tecnologia" target="_blank" rel="noopener noreferrer">
+       Tecnologia
+      </a>
+      <a data-cat="Projetos" href="index.html?categoria=Projetos" target="_blank" rel="noopener noreferrer">
+       Projetos
+      </a>
+      <a data-cat="Eventos" href="index.html?categoria=Eventos" target="_blank" rel="noopener noreferrer">
+       Eventos
+      </a>
+      <a data-cat="Games" href="index.html?categoria=Games" target="_blank" rel="noopener noreferrer">
+       Games
+      </a>
+     </div>
+     <form class="search" id="busca" role="search">
+      <input aria-label="Buscar not&iacute;cias" autocomplete="off" id="termo" placeholder="Buscar not&iacute;cia..."/>
+      <button aria-label="Pesquisar" type="submit">
+       &telrec;
+      </button>
+     </form>
+    </div>
+   </nav>
+  </header>
+  <!--
+  GUIA RÁPIDO DE EDIÇÃO:
+  - FOTOS das notícias: abra js/noticias.js e altere o campo imagem: 'URL-DA-FOTO'.
+  - TEXTOS/títulos/datas/autores: também em js/noticias.js.
+  - CORES, fontes e tamanhos: css/style.css (procure a seção desejada).
+  - FUNCIONAMENTO dos filtros e da busca: js/app.js.
+  As fotos são inseridas automaticamente pelo JavaScript nas áreas marcadas abaixo.
+-->
+
+<!-- [ÁREA 04] CONTEÚDO: destaque, notícias e identificação do trabalho -->
+  <!-- CONTEÚDO PRINCIPAL: destaque, lista de notícias e apresentação do projeto. -->
+<main class="wrap" id="conteudo">
+   <div class="edition">
+    <span>
+     EDI&Ccedil;&Atilde;O DIGITAL &bull; CONTE&Uacute;DO DE DEMONSTRA&Ccedil;&Atilde;O
+    </span>
+    <span>
+     ETE &mdash; ESCOLA T&Eacute;CNICA ESTADUAL &bull; ARCOVERDE / PE
+    </span>
+   </div>
+   <!-- [ÁREA 04A] FOTO E TEXTO DO DESTAQUE:
+        altere a notícia/campo imagem em js/noticias.js; não edite esta área manualmente. -->
+   <section aria-label="Not&iacute;cia em destaque" class="lead" id="destaque">
+   </section>
+   <div class="sectionhead">
+    <h2 id="titulo-noticias">
+     &Uacute;ltimas not&iacute;cias
+    </h2>
+    <span id="contador">
+    </span>
+   </div>
+   <!-- [ÁREA 04B] CARTÕES E FOTOS DAS NOTÍCIAS:
+        os cartões são gerados por js/app.js usando os dados de js/noticias.js. -->
+   <section aria-live="polite" class="newsgrid" id="noticias">
+   </section>
+   <section class="about" id="sobre">
+    <div>
+     <h2>
+      Sobre o ETE NEWS
+     </h2>
+     <p>
+      O ETE NEWS &eacute; um trabalho escolar desenvolvido por Ang&eacute;lica, Gabriele e Kayko, apresentado como projeto
+          demonstrativo de jornal digital estudantil dedicado &agrave; divulga&ccedil;&atilde;o de not&iacute;cias, talentos e iniciativas da
+          comunidade escolar em Arcoverde, Pernambuco. O portal pode ser atualizado pelos respons&aacute;veis diretamente no
+          c&oacute;digo.
+     </p>
+     <div aria-label="Identifica&ccedil;&atilde;o do trabalho escolar" class="school-info">
+      <p class="school-title">
+       ETE &mdash; Escola T&eacute;cnica Estadual &bull; Arcoverde - PE
+      </p>
+      <p>
+       <strong>
+        Professor:
+       </strong>
+       Wellygton Carvalho
+      </p>
+      <p>
+       <strong>
+        Curso:
+       </strong>
+       Desenvolvimento de Sistemas
+      </p>
+      <p>
+       <strong>
+        M&oacute;dulo:
+       </strong>
+       2
+      </p>
+      <p>
+       <strong>
+        Desenvolvido por:
+       </strong>
+       Ang&eacute;lica, Gabriele e Kayko
+      </p>
+     </div>
+    </div>
+    <aside>
+     <strong>
+      Nota editorial
+     </strong>
+     <div>
+      Site de demonstra&ccedil;&atilde;o. As mat&eacute;rias exibidas s&atilde;o exemplos fict&iacute;cios e n&atilde;o representam comunicados oficiais da
+          escola. Trabalho escolar demonstrativo, sem v&iacute;nculo institucional oficial declarado.
+     </div>
+    </aside>
+   </section>
+  </main>
+  <!-- [ÁREA 06] RODAPÉ: dados do trabalho escolar -->
+  <footer class="wrap">
+   <div>
+    <strong>
+     ETE NEWS
+    </strong>
+    <div>
+     Jornal estudantil &bull; Arcoverde, PE
+    </div>
+   </div>
+   <div>
+    Professor: Wellygton Carvalho &bull; Desenvolvimento de Sistemas &bull; M&oacute;dulo 2
+    <br/>
+    Desenvolvido por: Ang&eacute;lica &bull; Gabriele &bull; Kayko
+   </div>
+  </footer>
+  <!-- [ÁREA 07] ARQUIVOS JAVASCRIPT — mantenha esta ordem:
+       1) noticias.js = cadastro de textos e fotos
+       2) utilidades.js = funções compartilhadas
+       3) app.js = filtros, busca e cartões
+       4) modo-html.js = botão de demonstração HTML -->
+  <script defer="" src="js/noticias.js">
+  </script>
+  <script defer="" src="js/utilidades.js">
+  </script>
+  <script defer="" src="js/app.js">
+  </script>
+   <script defer src="js/modo-html.js"></script>
 </body>
 </html>
-
-

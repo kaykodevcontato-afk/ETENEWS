@@ -125,3 +125,32 @@ A letra **T** do logotipo **ETE NEWS** é o acionador discreto do modo de demons
 - Clique novamente na mesma letra **T** para reativar o CSS.
 - O JavaScript do jornal continua funcionando nos dois modos.
 - Ao atualizar a página, o visual completo volta.
+
+
+---
+
+## 10. Mapa rápido de edição (versão organizada)
+
+| O que deseja alterar | Onde editar |
+|---|---|
+| Foto de uma notícia ou do destaque | `js/noticias.js` → campo `imagem` do objeto da notícia |
+| Título, resumo, data, autor e texto da matéria | `js/noticias.js` |
+| Adicionar/remover categorias do menu | `index.html` e lista `categorias` em `js/app.js` |
+| Cores do jornal | `css/style.css` → seção `[CSS 01]` / `:root` |
+| Cabeçalho, menu e busca | `css/style.css` → `[CSS 02]` |
+| Cartões, destaque e aparência das fotos | `css/style.css` → `[CSS 03]` |
+| Sobre, equipe, professor e rodapé | `index.html` → áreas `[ÁREA 05]` e `[ÁREA 06]` |
+| Funcionamento da busca e filtros | `js/app.js` |
+| Página de leitura da notícia | `noticia.html` e `js/materia.js` |
+
+### Abrir páginas em nova aba
+Os links de categorias, cartões, destaque e retorno ao jornal foram configurados para abrir em uma nova aba. Isso mantém a página anterior disponível.
+
+### Onde trocar uma foto
+1. Abra `js/noticias.js`.
+2. Localize a notícia pelo título.
+3. Altere somente o valor de `imagem`.
+4. Use uma URL completa (`https://...`) ou um caminho local, por exemplo `assets/imagens/foto-escola.jpg`.
+5. Se usar imagem local, coloque o arquivo dentro de `assets/imagens/`.
+
+**Importante:** o HTML apenas indica onde as imagens aparecem. Como as notícias são criadas dinamicamente, o endereço da foto fica no cadastro `js/noticias.js`; os comentários no `index.html` apontam para esse local.

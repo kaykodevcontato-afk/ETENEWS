@@ -36,7 +36,7 @@ const contador = document.getElementById('contador');
 function criarCartao(noticia) {
     return `
         <article class="story">
-            <a href="${linkNoticia(noticia)}">
+            <a href="${linkNoticia(noticia)}" target="_blank" rel="noopener noreferrer">
                 ${montarImagem(noticia, 'thumb')}
                 <span class="kicker">${escaparHTML(noticia.categoria)}</span>
                 <h3>${escaparHTML(noticia.titulo)}</h3>
@@ -62,7 +62,7 @@ function mostrarDestaque(noticia) {
             <div class="kicker">
                 DESTAQUE · ${escaparHTML(noticia.categoria)}
             </div>
-            <a href="${linkNoticia(noticia)}">
+            <a href="${linkNoticia(noticia)}" target="_blank" rel="noopener noreferrer">
                 <h2>${escaparHTML(noticia.titulo)}</h2>
             </a>
             <p>${escaparHTML(noticia.resumo)}</p>
@@ -70,7 +70,7 @@ function mostrarDestaque(noticia) {
                 Por ${escaparHTML(noticia.autor)} · ${formatarData(noticia.data)}
             </span>
         </div>
-        <a href="${linkNoticia(noticia)}"
+        <a href="${linkNoticia(noticia)}" target="_blank" rel="noopener noreferrer"
            aria-label="Ler ${escaparHTML(noticia.titulo)}">
             ${montarImagem(noticia, 'lead-art')}
         </a>
